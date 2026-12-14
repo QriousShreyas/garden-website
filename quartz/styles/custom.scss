@@ -1,3 +1,38 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  color: var(--secondary);
+  text-decoration: underline;
+  cursor: help;
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  width: 240px;
+  background: var(--light);
+  color: var(--dark);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  padding: 10px 14px;
+
+  position: absolute;
+  z-index: 100;
+top: 60%;
+left: 0;
+
+  font-size: 0.85rem;
+  line-height: 1.3;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+
+  transition: opacity 0.2s ease;
+}
+
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
